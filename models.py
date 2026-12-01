@@ -1,5 +1,6 @@
 from pydantic import BaseModel, field_validator
 
+
 class MatrixCreate(BaseModel):
     nombre: str
     datos: list[list[float]]
@@ -12,8 +13,10 @@ class MatrixCreate(BaseModel):
             raise ValueError("todas las filas deben tener el mismo largo")
         return v
 
+
 class MatrixOut(MatrixCreate):
     id: int
+
 
 class TransformacionCreate(BaseModel):
     tx: float = 0

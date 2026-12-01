@@ -28,5 +28,5 @@ def ver():
 def frames(puntos: int = Query(800, ge=16, le=5000)):
     try:
         return {"puntos": puntos, "frames": obtener_frames(puntos)}
-    except httpx.RequestError:
-        raise HTTPException(503, "calculadora no disponible")
+    except httpx.RequestError as e:
+        raise HTTPException(503, "calculadora no disponible") from e

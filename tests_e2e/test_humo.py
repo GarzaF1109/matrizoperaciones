@@ -3,7 +3,7 @@ from playwright.sync_api import Page, expect
 VISOR = "http://localhost:8000/view"
 
 
-def test_visor_se_conecta(page: Page):          # pytest inyecta la página
+def test_visor_se_conecta(page: Page):  # pytest inyecta la página
     # Arrange: abrir la aplicación
     page.goto(VISOR)
 

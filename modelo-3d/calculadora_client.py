@@ -33,7 +33,7 @@ def combinar_rotaciones(cliente: httpx.Client, rot_a: list[list[float]], rot_b: 
 
 def rotar_puntos(cliente: httpx.Client, rotacion: list[list[float]], puntos: list[list[float]]) -> list[list[float]]:
     """Rota una nube de puntos 3D (Nx3) multiplicando rotacion (3x3) x puntos^T (3xN) via la calculadora."""
-    puntos_t = [list(col) for col in zip(*puntos)]  # 3xN
+    puntos_t = [list(col) for col in zip(*puntos, strict=False)]  # 3xN
     id_rot = crear_matriz(cliente, "rotacion", rotacion)
     id_pts = crear_matriz(cliente, "puntos", puntos_t)
     try:
@@ -41,4 +41,4 @@ def rotar_puntos(cliente: httpx.Client, rotacion: list[list[float]], puntos: lis
     finally:
         eliminar(cliente, id_rot)
         eliminar(cliente, id_pts)
-    return [list(fila) for fila in zip(*resultado)]  # vuelve a Nx3
+    return [list(fila) for fila in zip(*resultado, strict=False)]  # vuelve a Nx3
