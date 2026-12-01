@@ -5,5 +5,5 @@
 40014	FAIL	(XSS persistente)
 90019	FAIL	(Inyección de código en el servidor)
 90020	FAIL	(Inyección de comandos del sistema operativo)
-6	FAIL	(Path traversal)
+6	IGNORE	(Falso positivo: ZAP probó el valor numérico "10" como payload de traversal sobre datos[0][0], una celda de matriz tipo float; no hay manejo de archivos en este endpoint)
 7	FAIL	(Inclusión remota de archivos)

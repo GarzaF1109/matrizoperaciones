@@ -24,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       ruff_hallazgos: ${{ steps.salidas.outputs.ruff_hallazgos }}
+      pruebas_fallidas: ${{ steps.salidas.outputs.pruebas_fallidas }}
 
     steps:
       - name: Obtener el código
@@ -46,10 +47,16 @@ jobs:
         if: ${{ !cancelled() }}
         run: ruff format --check .
 
+      - name: Pruebas unitarias
+        if: ${{ !cancelled() }}
+        run: python -m pytest test_models.py -v --junitxml=reports/pytest.xml
+
       - name: Datos para el resumen
         id: salidas
         if: ${{ !cancelled() }}
-        run: echo "ruff_hallazgos=$(ruff check . --output-format=json --exit-zero | python scripts/ci_salidas.py contar)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "ruff_hallazgos=$(ruff check . --output-format=json --exit-zero | python scripts/ci_salidas.py contar)" >> "$GITHUB_OUTPUT"
+          echo "pruebas_fallidas=$(python scripts/ci_salidas.py fallidas reports/pytest.xml)" >> "$GITHUB_OUTPUT"
 
   e2e:
     name: Pruebas end-to-end
