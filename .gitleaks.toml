@@ -1,0 +1,6 @@
+# Configuración de gitleaks: reglas por defecto de gitleaks.
+title = "Matriz de operaciones"
+
+[extend]
+# Conserva las más de 150 reglas que trae gitleaks (AWS, GitHub, Google, Slack, ...)
+useDefault = true

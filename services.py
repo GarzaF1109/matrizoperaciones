@@ -1,20 +1,23 @@
 # services.py
 import math
 
+
 def sumar(m1: list[list[float]], m2: list[list[float]]) -> list[list[float]]:
     if len(m1) != len(m2) or len(m1[0]) != len(m2[0]):
         raise ValueError("las matrices deben tener la misma dimensión")
-    return [[a + b for a, b in zip(fila1, fila2)] for fila1, fila2 in zip(m1, m2)]
+    return [[a + b for a, b in zip(fila1, fila2, strict=False)] for fila1, fila2 in zip(m1, m2, strict=False)]
+
 
 def transponer(m: list[list[float]]) -> list[list[float]]:
-    return [list(fila) for fila in zip(*m)]
+    return [list(fila) for fila in zip(*m, strict=False)]
+
 
 def multiplicar(m1: list[list[float]], m2: list[list[float]]) -> list[list[float]]:
     # Ojo: la regla NO es la misma que en sumar. Aqui las columnas de la
     # primera deben coincidir con las filas de la segunda.
     if len(m1[0]) != len(m2):
         raise ValueError("las columnas de la primera deben igualar las filas de la segunda")
-    return [[sum(a * b for a, b in zip(fila, col)) for col in zip(*m2)] for fila in m1]
+    return [[sum(a * b for a, b in zip(fila, col, strict=False)) for col in zip(*m2, strict=False)] for fila in m1]
 
 
 def determinante(m: list[list[float]]) -> float:
@@ -44,7 +47,7 @@ def determinante(m: list[list[float]]) -> float:
 
 
 def _mat_mult(m1: list[list[float]], m2: list[list[float]]) -> list[list[float]]:
-    return [[sum(a * b for a, b in zip(fila, col)) for col in zip(*m2)] for fila in m1]
+    return [[sum(a * b for a, b in zip(fila, col, strict=False)) for col in zip(*m2, strict=False)] for fila in m1]
 
 
 def matriz_homogenea(tx: float, ty: float, tz: float, rx: float, ry: float, rz: float) -> list[list[float]]:

@@ -73,15 +73,10 @@ def sumar_matrices(id1: int, id2: int):
         raise HTTPException(404, "matriz no encontrada")
 
     try:
-        return {
-            "resultado": services.sumar(
-                m1["datos"],
-                m2["datos"]
-            )
-        }
+        return {"resultado": services.sumar(m1["datos"], m2["datos"])}
 
     except ValueError as e:
-        raise HTTPException(400, str(e))
+        raise HTTPException(400, str(e)) from e
 
 
 @app.post("/operaciones/multiplicar")
@@ -92,15 +87,10 @@ def multiplicar_matrices(id1: int, id2: int):
         raise HTTPException(404, "matriz no encontrada")
 
     try:
-        return {
-            "resultado": services.multiplicar(
-                m1["datos"],
-                m2["datos"]
-            )
-        }
+        return {"resultado": services.multiplicar(m1["datos"], m2["datos"])}
 
     except ValueError as e:
-        raise HTTPException(400, str(e))
+        raise HTTPException(400, str(e)) from e
 
 
 @app.get("/matrices/{id}/transpuesta")
@@ -117,8 +107,12 @@ def transponer_matriz(id: int):
 def matriz_homogenea(payload: TransformacionCreate):
     return {
         "resultado": services.matriz_homogenea(
-            payload.tx, payload.ty, payload.tz,
-            payload.rx, payload.ry, payload.rz,
+            payload.tx,
+            payload.ty,
+            payload.tz,
+            payload.rx,
+            payload.ry,
+            payload.rz,
         )
     }
 
@@ -134,4 +128,4 @@ def determinante_matriz(id: int):
         return {"determinante": services.determinante(matriz["datos"])}
 
     except ValueError as e:
-        raise HTTPException(400, str(e))
+        raise HTTPException(400, str(e)) from e

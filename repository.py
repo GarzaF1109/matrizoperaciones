@@ -13,7 +13,7 @@ class MatrixRepository:
     def obtener(self, id: int) -> dict | None:
         return self._data.get(id)
 
-    def listar(self) -> list[dict]: 
+    def listar(self) -> list[dict]:
         return list(self._data.values())
 
     def actualizar(self, id: int, matriz: dict) -> dict | None:

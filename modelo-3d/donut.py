@@ -10,9 +10,11 @@ def generar_puntos_toro(puntos: int, r_tubo: float = 1.0, r_centro: float = 2.0)
         for j in range(lado):
             phi = 2 * math.pi * j / lado
             radio = r_centro + r_tubo * math.cos(theta)
-            coords.append([
-                radio * math.cos(phi),
-                radio * math.sin(phi),
-                r_tubo * math.sin(theta),
-            ])
+            coords.append(
+                [
+                    radio * math.cos(phi),
+                    radio * math.sin(phi),
+                    r_tubo * math.sin(theta),
+                ]
+            )
     return coords
