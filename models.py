@@ -20,12 +20,9 @@ class MatrixCreate(BaseModel):
 
     @field_validator("nombre")
     @classmethod
-    def nombre_solo_texto(cls, v):
-        # Lista blanca: defensa en profundidad. El frontend mete el nombre directo
-        # en innerHTML (alerta ZAP 40014, XSS persistente): se rechaza en el servidor.
-        if not NOMBRE_VALIDO.fullmatch(v):
-            raise ValueError("el nombre solo puede tener letras, números, espacios y los signos . , -")
-        return v
+    def nombre_sin_espacios_extra(cls, v):
+        # Permite nombres con formato libre para matrices importadas de otros sistemas
+        return v.strip()
 
 
 class MatrixOut(MatrixCreate):
